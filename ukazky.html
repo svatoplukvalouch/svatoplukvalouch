@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101416"><title>Programátorské ukázky — Svatopluk Valouch</title>
+<meta name="description" content="Interaktivní webové demonstrace dvou domácích úloh z IB113: Blokování a analýza n-gramů.">
+<meta property="og:type" content="website"><meta property="og:title" content="Programátorské ukázky — Svatopluk Valouch"><meta property="og:description" content="Dvě interaktivní ukázky původních Pythonových úloh z IB113."><meta property="og:locale" content="cs_CZ">
+  <meta property="og:url" content="https://svatoplukvalouch.github.io/svatoplukvalouch/ukazky.html">
+  <meta property="og:image" content="https://svatoplukvalouch.github.io/svatoplukvalouch/share-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Monogram SV se zelenou tečkou na tmavém pozadí">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://svatoplukvalouch.github.io/svatoplukvalouch/share-preview.png">
+  <meta name="twitter:image:alt" content="Monogram SV se zelenou tečkou na tmavém pozadí">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261208c"><script src="ukazky.js?v=20261208c" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="header"><div class="nav-wrap paper-nav"><a class="brand" href="index.html"><span class="mark">SV<span>.</span></span><span>Svatopluk Valouch</span></a><a class="back-link" href="index.html#projekty">Zpět k projektům</a></div></header>
+<main id="main" tabindex="-1" class="wrap demo-layout">
+<header class="section-head demo-heading"><p class="eyebrow">IB113 / PODZIM 2026</p><h1>Moje domácí úlohy<span class="accent">.</span></h1><p class="muted">Původně jsem tyto dva úkoly řešil v Pythonu. Interaktivní webové ukázky byly vytvořeny dodatečně za pomoci AI podle původních pravidel a algoritmů.</p>
+<nav class="demo-nav" aria-label="Ukázky"><a href="#blokovani" class="button secondary">Blokování</a><a href="#ngramy" class="button secondary">N-gramy</a></nav></header>
+<noscript><p>Pro interaktivní ukázky je potřeba povolit JavaScript.</p></noscript>
+<section id="blokovani" class="section demo-section">
+<div class="section-head"><p class="eyebrow">DOMÁCÍ ÚLOHA / HRA</p><h2>Blokování</h2><p>Úkolem bylo vytvořit hru pro dva hráče a několik strategií počítače. Procvičil jsem si práci s dvourozměrnými seznamy, kontrolu platných tahů a vyhodnocování sousedních polí.</p></div>
+<div class="demo-grid">
+<div class="demo-panel">
+<div class="demo-controls"><label>Režim<select id="block-mode"><option value="cpu">Proti počítači</option><option value="human">Dva hráči</option></select></label><label>Strategie počítače<select id="block-strategy"><option value="random">Náhodný tah</option><option value="first">První volné pole</option><option value="max">Nejvíc blokovaných polí</option></select></label><button id="block-new" class="button primary" type="button">Nová hra</button></div>
+<p id="block-status" class="demo-status" role="status" tabindex="-1"></p><div id="block-board" class="block-board" role="group" aria-label="Herní plocha 6 krát 4"></div>
+<div class="demo-legend"><span><i class="legend-x">X</i> Hráč 1</span><span><i class="legend-o">O</i> Hráč 2 / počítač</span><span><i class="legend-block">×</i> Blokováno</span></div>
+</div><aside class="demo-panel demo-note"><h3>Jak se hraje</h3><p>Hráči se střídají v obsazování volného pole. Umístěný symbol zablokuje všechna dosud volná sousední políčka, včetně diagonálních.</p><p>Vyhraje hráč, který provede poslední možný tah.</p><h3>Strategie</h3><ul><li><strong>První volné:</strong> hledá od levého horního rohu po řádcích.</li><li><strong>Náhodný tah:</strong> vybírá rovnoměrně z volných polí.</li><li><strong>Nejvíc blokovaných:</strong> zablokuje co nejvíc sousedů; při shodě zvolí poslední takové pole v pořadí po řádcích.</li></ul></aside>
+</div></section>
+<section id="ngramy" class="section demo-section">
+<div class="section-head"><p class="eyebrow">DOMÁCÍ ÚLOHA / ANALÝZA TEXTU</p><h2>Analýza n-gramů</h2><p>V původním úkolu jsem z textového souboru hledal nejčastější posloupnost znaků o zadané délce. Procvičil jsem si práci s řetězci, cykly, soubory a slovníky.</p></div>
+<div class="demo-grid"><div class="demo-panel">
+<label for="gram-text">Text k analýze</label><textarea id="gram-text" rows="6" maxlength="50000">ananas banán ananas banana</textarea>
+<div class="demo-controls"><label>Délka n-gramu (n)<input id="gram-n" type="number" min="1" max="100" value="3" required></label><button id="gram-run" class="button primary" type="button">Analyzovat text</button></div>
+<p id="gram-status" class="demo-status" role="status"></p><div class="gram-result"><span>Nejčastější n-gram</span><strong id="gram-best">—</strong><span id="gram-count"></span></div><h3>Nejčastější posloupnosti (max. 12)</h3><div id="gram-chart" class="gram-chart"></div></div>
+<aside class="demo-panel demo-note"><h3>Jak to funguje</h3><p>Text se rozdělí podle bílých znaků na jednotlivá slova. V každém slově program posouvá okno o délce n vždy o jeden znak a zaznamenává četnost každé posloupnosti.</p><p>Například ze slova <code>ananas</code> pro n = 3 vzniknou <code>ana</code>, <code>nan</code>, <code>ana</code> a <code>nas</code>. Posloupnost <code>ana</code> se vyskytuje dvakrát.</p><p>Velká a malá písmena i interpunkce zůstávají zachovány. Při shodné četnosti vyhrává posloupnost, která se v textu poprvé objevila dříve.</p></aside></div></section>
+<a class="button secondary" href="index.html#projekty">Zpět k mému portfoliu</a>
+</main><footer class="footer"><div class="wrap footer-inner"><div><strong>Svatopluk Valouch</strong><p>Studijní portfolio · ESF MUNI · 2026</p></div><div class="footer-note"><p>Původní úlohy: Python, IB113. Webové demonstrace: JavaScript s pomocí AI.</p></div></div></footer>
+</body></html>
